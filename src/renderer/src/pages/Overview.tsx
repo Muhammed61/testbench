@@ -19,7 +19,7 @@ export function OverviewPage({ go }: { go: (id: PageId) => void }) {
         right={
           <Button
             onClick={() => {
-              if (confirm('Tüm test sonuçları silinsin mi? (Yeni cihaza geçerken kullanın)')) resetResults()
+              if (confirm('Tüm test sonuçları ve müşteri bilgileri silinsin mi? (Yeni cihaza geçerken kullanın)')) resetResults()
             }}
           >
             <RotateCcw className="size-4" /> Yeni cihaz

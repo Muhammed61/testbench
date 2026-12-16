@@ -90,3 +90,39 @@ textarea {
 .sweep-bar {
   animation: sweep 2.4s linear infinite;
 }
+
+/* ---------------------------------------------------------------- Test raporu yazdırma / PDF */
+.print-root {
+  display: none;
+}
+.report-sheet {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  user-select: text;
+}
+.report-sheet .avoid-break {
+  break-inside: avoid;
+}
+.report-sheet .avoid-after {
+  break-after: avoid;
+}
+
+@page {
+  size: A4;
+  margin: 12mm 12mm 14mm;
+}
+
+@media print {
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+    background: #fff;
+  }
+  #root {
+    display: none;
+  }
+  .print-root {
+    display: block;
+  }
+}

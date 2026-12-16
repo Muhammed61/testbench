@@ -69,10 +69,58 @@ export interface Settings {
   accent: string
   company: string
   phone: string
+  address: string
   technician: string
+  /** Rapor başlığındaki logo (data:image/png;base64,...) */
+  logo: string
+  /** Raporun altına yazılan not */
+  reportNote: string
 }
 
-const DEFAULT_SETTINGS: Settings = { accent: ACCENTS[0].color, company: '', phone: '', technician: '' }
+export const DEFAULT_REPORT_NOTE =
+  'Bu rapor, cihazın test anındaki durumunu gösterir. Testler TestBench programıyla yapılmıştır.'
+
+const DEFAULT_SETTINGS: Settings = {
+  accent: ACCENTS[0].color,
+  company: '',
+  phone: '',
+  address: '',
+  technician: '',
+  logo: '',
+  reportNote: DEFAULT_REPORT_NOTE
+}
+
+// ---------------------------------------------------------------- Rapor (müşteri / cihaz bilgisi)
+
+export interface ReportInfo {
+  /** Rapor numarası, ör. TB-261216-1432 */
+  no: string
+  customer: string
+  customerPhone: string
+  /** Boşsa sistemden okunan model yazılır */
+  device: string
+  serial: string
+  technician: string
+  notes: string
+  /** Test edilmeyen maddeler raporda gösterilmesin */
+  hideUntested: boolean
+}
+
+export function newReportNo(d = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, '0')
+  return `TB-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`
+}
+
+const emptyReport = (): ReportInfo => ({
+  no: newReportNo(),
+  customer: '',
+  customerPhone: '',
+  device: '',
+  serial: '',
+  technician: '',
+  notes: '',
+  hideUntested: true
+})
 
 // ---------------------------------------------------------------- Bağlam
 
@@ -81,7 +129,10 @@ interface Store {
   setResult: (key: ResultKey, status: TestStatus | null, opts?: { note?: string; auto?: boolean }) => void
   /** Sadece daha önce elle işaretlenmemişse otomatik sonuç yazar */
   autoResult: (key: ResultKey, status: TestStatus, note?: string) => void
+  /** Yeni cihaz: sonuçları ve müşteri bilgisini temizler */
   resetResults: () => void
+  report: ReportInfo
+  updateReport: (patch: Partial<ReportInfo>) => void
   settings: Settings
   updateSettings: (patch: Partial<Settings>) => void
   meta: AppMeta | null
@@ -101,7 +152,12 @@ function load<T>(key: string, fallback: T): T {
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [results, setResults] = useState<Store['results']>(() => load('pctest.results', {}))
   const [settings, setSettings] = useState<Settings>(() => load('pctest.settings', DEFAULT_SETTINGS))
+  const [report, setReport] = useState<ReportInfo>(() => load('pctest.report', emptyReport()))
   const [meta, setMeta] = useState<AppMeta | null>(null)
+
+  useEffect(() => {
+    localStorage.setItem('pctest.report', JSON.stringify(report))
+  }, [report])
 
   useEffect(() => {
     localStorage.setItem('pctest.results', JSON.stringify(results))
@@ -134,12 +190,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const resetResults = useCallback(() => setResults({}), [])
+  const resetResults = useCallback(() => {
+    setResults({})
+    setReport(emptyReport())
+  }, [])
+  const updateReport = useCallback((patch: Partial<ReportInfo>) => setReport((r) => ({ ...r, ...patch })), [])
   const updateSettings = useCallback((patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch })), [])
 
   const value = useMemo(
-    () => ({ results, setResult, autoResult, resetResults, settings, updateSettings, meta }),
-    [results, setResult, autoResult, resetResults, settings, updateSettings, meta]
+    () => ({ results, setResult, autoResult, resetResults, report, updateReport, settings, updateSettings, meta }),
+    [results, setResult, autoResult, resetResults, report, updateReport, settings, updateSettings, meta]
   )
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

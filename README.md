@@ -4,6 +4,8 @@ Dizüstü ve masaüstü bilgisayarlar için donanım test programı (Windows).
 
 Ekran paneli, HDMI, touchpad, klavye, batarya, adaptör, ses ve kamera, Wi-Fi / Bluetooth / Ethernet, USB ve Type-C, disk / SSD testleri.
 
+Test bitince **Test Raporu** sayfasından müşteriye verilecek rapor PDF olarak kaydedilir veya yazdırılır (firma logosu, adres ve alt not **Ayarlar**'dan girilir). PDF'ler varsayılan olarak `Belgeler\TestBench Raporları` klasörüne kaydedilir.
+
 ## Altyapı
 
 Electron + React + TypeScript + Tailwind (electron-vite). Donanım bilgileri ana süreçte PowerShell / WMI ile okunur; derlenmesi gereken native modül yoktur.
@@ -23,7 +25,12 @@ Ya da `TestBench-Ac.bat` dosyasına sağ tıklayıp **Yönetici olarak çalışt
 npm run dist
 ```
 
-`dist/` klasörüne kurulumsuz çalışan (portable) exe ve kurulum dosyası çıkar.
+`dist/` klasörüne iki dosya çıkar:
+
+- `TestBench-Portable-<sürüm>.exe`: kurulum gerektirmez, USB bellekten müşteri bilgisayarında çalıştırılır.
+- `TestBench-Setup-<sürüm>.exe`: dükkandaki bilgisayara kurulum.
+
+İkisi de açılırken yönetici izni ister. Program ikonu `build/icon.png` dosyasıdır.
 
 ## Branch düzeni
 

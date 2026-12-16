@@ -13,6 +13,7 @@ import {
 import { benchDisk, getDiskReport } from './storage'
 import { checkInternet, getNetworkReport, speedTest } from './network'
 import { getUsbControllers, stopUsbWatch, unwatchUsb, watchUsb } from './usb'
+import { openReport, printReport, saveReportPdf, showReportInFolder } from './report'
 
 process.removeAllListeners('warning')
 
@@ -54,7 +55,11 @@ const routes: Record<string, (ctx: Ctx, ...args: never[]) => unknown> = {
   },
   'usb.watch': ({ wc }: Ctx) => watchUsb(wc),
   'usb.unwatch': ({ wc }: Ctx) => unwatchUsb(wc),
-  'usb.controllers': plain(getUsbControllers)
+  'usb.controllers': plain(getUsbControllers),
+  'report.savePdf': ({ wc }: Ctx, name: string) => saveReportPdf(wc, name),
+  'report.print': ({ wc }: Ctx) => printReport(wc),
+  'report.open': plain(openReport),
+  'report.showInFolder': plain(showReportInFolder)
 }
 
 ipcMain.handle('api', async (event, path: string, args: unknown[]): Promise<ApiResult> => {

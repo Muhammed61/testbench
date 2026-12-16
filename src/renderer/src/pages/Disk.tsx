@@ -6,7 +6,7 @@ import { api, formatBytes, useApi } from '@/lib/api'
 import { useStore, type TestStatus } from '@/lib/store'
 import { Button, Card, ErrorBox, Loading, PageHeader, ResultBar, Row, Stat } from '@/components/ui'
 
-const HEALTH_TR: Record<string, string> = { Healthy: 'Sağlıklı', Warning: 'Uyarı', Unhealthy: 'Arızalı', Unknown: 'Bilinmiyor' }
+export const HEALTH_TR: Record<string, string> = { Healthy: 'Sağlıklı', Warning: 'Uyarı', Unhealthy: 'Arızalı', Unknown: 'Bilinmiyor' }
 
 /** Disk sağlığından önerilen sonuç */
 function diskStatus(d: DiskInfo): TestStatus {

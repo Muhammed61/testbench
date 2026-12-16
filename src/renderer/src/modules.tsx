@@ -29,6 +29,7 @@ import { DiskPage } from './pages/Disk'
 import { NetworkPage } from './pages/Network'
 import { UsbPage } from './pages/Usb'
 import { HdmiPage } from './pages/Hdmi'
+import { ReportPage } from './pages/Report'
 
 export type PageId =
   | 'overview'
@@ -71,6 +72,6 @@ export const MODULES: ModuleDef[] = [
   { id: 'wifi', label: 'Wi-Fi ve Bluetooth', icon: Wifi, group: 'Donanım Testleri', results: ['wifi', 'bluetooth', 'ethernet'], page: NetworkPage },
   { id: 'usb', label: 'USB ve Type-C', icon: Usb, group: 'Donanım Testleri', results: ['usb', 'typec'], page: UsbPage },
   { id: 'face', label: 'Yüz Tanıma', icon: ScanFace, group: 'Donanım Testleri', phase: 4 },
-  { id: 'report', label: 'Test Raporu', icon: FileText, group: 'Sonuç', phase: 3 },
+  { id: 'report', label: 'Test Raporu', icon: FileText, group: 'Sonuç', page: ReportPage },
   { id: 'settings', label: 'Ayarlar', icon: Settings, group: 'Sonuç', page: SettingsPage }
 ]
