@@ -248,3 +248,47 @@ export interface AppMeta {
 }
 
 export type ApiResult<T = unknown> = { ok: true; data: T } | { ok: false; error: string }
+
+// ---------------------------------------------------------------- Sıcaklık / sensörler
+
+export interface GpuSensor {
+  name: string
+  /** °C (Windows'un Görev Yöneticisi'nde gösterdiği değer) */
+  temp: number | null
+  fan: number | null
+  /** Güç kullanımı % */
+  power: number | null
+  /** 3D yük % */
+  load: number | null
+}
+
+export interface SensorSample {
+  t: number
+  cpu: {
+    /** İşlemci yükü % */
+    load: number | null
+    /** Anlık hız MHz (taban hız × performans %) */
+    mhz: number | null
+    baseMhz: number | null
+  }
+  /** Windows'a bildirilen termal bölgeler (çoğu dizüstünde işlemci sıcaklığı) */
+  cpuTemps: { name: string; c: number }[]
+  gpus: GpuSensor[]
+}
+
+// ---------------------------------------------------------------- Yüz tanıma
+
+export interface FaceBox {
+  x: number
+  y: number
+  w: number
+  h: number
+}
+
+/** UserConsentVerifierAvailability: Available, DeviceNotPresent, NotConfiguredForUser, DisabledByPolicy, DeviceBusy */
+export interface HelloStatus {
+  availability: string | null
+  biometric: { name: string; status: string }[]
+  irCameras: { name: string; status: string }[]
+  faceDetectorSupported: boolean
+}

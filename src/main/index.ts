@@ -14,6 +14,8 @@ import { benchDisk, getDiskReport } from './storage'
 import { checkInternet, getNetworkReport, speedTest } from './network'
 import { getUsbControllers, stopUsbWatch, unwatchUsb, watchUsb } from './usb'
 import { openReport, printReport, saveReportPdf, showReportInFolder } from './report'
+import { stopSensors, unwatchSensors, watchSensors } from './sensors'
+import { detectFaces, getHelloStatus, stopFaceDetector, verifyHello } from './face'
 
 process.removeAllListeners('warning')
 
@@ -59,7 +61,14 @@ const routes: Record<string, (ctx: Ctx, ...args: never[]) => unknown> = {
   'report.savePdf': ({ wc }: Ctx, name: string) => saveReportPdf(wc, name),
   'report.print': ({ wc }: Ctx) => printReport(wc),
   'report.open': plain(openReport),
-  'report.showInFolder': plain(showReportInFolder)
+  'report.showInFolder': plain(showReportInFolder),
+  'sensors.watch': ({ wc }: Ctx) => watchSensors(wc),
+  'sensors.unwatch': ({ wc }: Ctx) => unwatchSensors(wc),
+  'face.detect': plain(detectFaces),
+  'face.stop': plain(stopFaceDetector),
+  'hello.status': plain(getHelloStatus),
+  'hello.verify': plain(verifyHello),
+  'hello.openSettings': plain(() => shell.openExternal('ms-settings:signinoptions'))
 }
 
 ipcMain.handle('api', async (event, path: string, args: unknown[]): Promise<ApiResult> => {
@@ -197,5 +206,9 @@ if (!single) {
   })
 
   app.on('window-all-closed', () => app.quit())
-  app.on('will-quit', stopUsbWatch)
+  app.on('will-quit', () => {
+    stopUsbWatch()
+    stopSensors()
+    stopFaceDetector()
+  })
 }

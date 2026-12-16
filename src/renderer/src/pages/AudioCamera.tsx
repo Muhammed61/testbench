@@ -5,7 +5,7 @@ import { Button, Card, ErrorBox, PageHeader, ResultBar } from '@/components/ui'
 
 type AudioCtxWithSink = AudioContext & { setSinkId?: (id: string) => Promise<void> }
 
-function useDevices() {
+export function useDevices() {
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([])
   const refresh = useCallback(async () => {
     try {
@@ -22,7 +22,7 @@ function useDevices() {
   return { devices, refresh }
 }
 
-function DeviceSelect({ list, value, onChange, empty }: { list: MediaDeviceInfo[]; value: string; onChange: (v: string) => void; empty: string }) {
+export function DeviceSelect({ list, value, onChange, empty }: { list: MediaDeviceInfo[]; value: string; onChange: (v: string) => void; empty: string }) {
   return (
     <select
       value={value}

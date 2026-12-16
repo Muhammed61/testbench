@@ -32,6 +32,8 @@ export type ResultKey =
   | 'ethernet'
   | 'usb'
   | 'typec'
+  | 'cooling'
+  | 'face'
 
 export const RESULT_LABELS: Record<ResultKey, string> = {
   disk: 'Disk / SSD',
@@ -50,7 +52,9 @@ export const RESULT_LABELS: Record<ResultKey, string> = {
   bluetooth: 'Bluetooth',
   ethernet: 'Ethernet (LAN)',
   usb: 'USB portları',
-  typec: 'Type-C'
+  typec: 'Type-C',
+  cooling: 'Soğutma / stres testi',
+  face: 'Yüz tanıma / Windows Hello'
 }
 
 // ---------------------------------------------------------------- Ayarlar

@@ -10,6 +10,7 @@ import {
   Plug,
   ScanFace,
   Settings,
+  Thermometer,
   Tv,
   Usb,
   Wifi,
@@ -30,10 +31,13 @@ import { NetworkPage } from './pages/Network'
 import { UsbPage } from './pages/Usb'
 import { HdmiPage } from './pages/Hdmi'
 import { ReportPage } from './pages/Report'
+import { ThermalPage } from './pages/Thermal'
+import { FacePage } from './pages/Face'
 
 export type PageId =
   | 'overview'
   | 'disk'
+  | 'thermal'
   | 'screen'
   | 'hdmi'
   | 'touchpad'
@@ -62,6 +66,7 @@ export interface ModuleDef {
 export const MODULES: ModuleDef[] = [
   { id: 'overview', label: 'Sistem Özeti', icon: LayoutDashboard, group: 'Genel', page: OverviewPage },
   { id: 'disk', label: 'Disk / SSD', icon: HardDrive, group: 'Depolama', results: ['disk'], page: DiskPage },
+  { id: 'thermal', label: 'Sıcaklık ve Stres', icon: Thermometer, group: 'Donanım Testleri', results: ['cooling'], page: ThermalPage },
   { id: 'screen', label: 'Ekran Paneli', icon: Monitor, group: 'Donanım Testleri', results: ['screen', 'brightness'], page: ScreenPage },
   { id: 'hdmi', label: 'HDMI Testi', icon: Tv, group: 'Donanım Testleri', results: ['hdmi', 'hdmiAudio'], page: HdmiPage },
   { id: 'touchpad', label: 'Touchpad', icon: MousePointer2, group: 'Donanım Testleri', results: ['touchpad'], page: TouchpadPage },
@@ -71,7 +76,7 @@ export const MODULES: ModuleDef[] = [
   { id: 'audio', label: 'Ses ve Kamera', icon: Camera, group: 'Donanım Testleri', results: ['speaker', 'mic', 'camera'], page: AudioCameraPage },
   { id: 'wifi', label: 'Wi-Fi ve Bluetooth', icon: Wifi, group: 'Donanım Testleri', results: ['wifi', 'bluetooth', 'ethernet'], page: NetworkPage },
   { id: 'usb', label: 'USB ve Type-C', icon: Usb, group: 'Donanım Testleri', results: ['usb', 'typec'], page: UsbPage },
-  { id: 'face', label: 'Yüz Tanıma', icon: ScanFace, group: 'Donanım Testleri', phase: 4 },
+  { id: 'face', label: 'Yüz Tanıma', icon: ScanFace, group: 'Donanım Testleri', results: ['face'], page: FacePage },
   { id: 'report', label: 'Test Raporu', icon: FileText, group: 'Sonuç', page: ReportPage },
   { id: 'settings', label: 'Ayarlar', icon: Settings, group: 'Sonuç', page: SettingsPage }
 ]

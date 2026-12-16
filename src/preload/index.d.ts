@@ -11,6 +11,8 @@ declare global {
       onDisplaysChanged: (cb: (kind: 'added' | 'removed' | 'changed') => void) => () => void
       onUsbDevices: (cb: (list: import('../shared/types').UsbDevice[]) => void) => () => void
       onBtDevices: (cb: (list: import('../shared/types').BtScanDevice[]) => void) => () => void
+      /** Sıcaklık sayfası açıkken her saniye sensör ölçümü */
+      onSensors: (cb: (sample: import('../shared/types').SensorSample) => void) => () => void
     }
   }
 }
