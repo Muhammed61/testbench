@@ -6,6 +6,7 @@ import { api } from './lib/api'
 import { ACCENTS, RESULT_LABELS, StoreProvider, useStore, worstStatus, type ResultKey } from './lib/store'
 import { MODULES, type PageId } from './modules'
 import { StatusIcon } from './components/ui'
+import { UpdateBanner } from './components/UpdateBanner'
 
 export function App() {
   return (
@@ -23,6 +24,7 @@ function Shell() {
   return (
     <div className="flex h-full flex-col">
       <TopBar />
+      <UpdateBanner />
       <div className="flex min-h-0 flex-1">
         <Sidebar page={page} go={setPage} />
         <main className="min-w-0 flex-1 overflow-y-auto px-7 py-6">

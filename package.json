@@ -1,7 +1,7 @@
 {
   "name": "testbench",
   "productName": "TestBench",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Notebook / masaüstü donanım test programı (ekran, klavye, touchpad, ses, kamera, batarya, adaptör...)",
   "main": "./out/main/index.js",
   "author": "Muhammed Günaydın",
@@ -32,5 +32,8 @@
     "tailwindcss": "^4.3.3",
     "typescript": "~5.9.2",
     "vite": "^8.3.5"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
   }
 }

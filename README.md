@@ -12,6 +12,15 @@ Ekran paneli, HDMI, touchpad, klavye, batarya, adaptör, ses ve kamera, Wi-Fi / 
 
 Test bitince **Test Raporu** sayfasından müşteriye verilecek rapor PDF olarak kaydedilir veya yazdırılır (firma logosu, adres ve alt not **Ayarlar**'dan girilir). PDF'ler varsayılan olarak `Belgeler\TestBench Raporları` klasörüne kaydedilir.
 
+## İndir
+
+En son sürüm: **[Releases](https://github.com/Muhammed61/testbench/releases/latest)**
+
+- **TestBench-Setup-<sürüm>.exe**: bilgisayara kurulur. Yeni sürüm çıkınca programın üstünde güncelleme şeridi görünür, **Şimdi güncelle** ile program kendini günceller.
+- **TestBench-Portable-<sürüm>.exe**: kurulum gerektirmez, USB bellekten çalışır. Yeni sürüm çıkınca program haber verir, yeni exe Releases'ten indirilir.
+
+Windows SmartScreen uyarısı çıkarsa: *Ek bilgi → Yine de çalıştır*. Güncellemeler **Ayarlar → Program ve güncellemeler**'den de denetlenebilir.
+
 ## Altyapı
 
 Electron + React + TypeScript + Tailwind (electron-vite). Donanım bilgileri ana süreçte PowerShell / WMI ile okunur; derlenmesi gereken native modül yoktur.
@@ -37,6 +46,18 @@ npm run dist
 - `TestBench-Setup-<sürüm>.exe`: dükkandaki bilgisayara kurulum.
 
 İkisi de açılırken yönetici izni ister. Program ikonu `build/icon.png` dosyasıdır.
+
+## Sürüm yayınlama
+
+1. `package.json` içindeki `version` değerini artırın (ör. `0.2.1`) ve commit edin.
+2. Aynı sürümle etiket gönderin:
+
+```
+git tag v0.2.1
+git push origin v0.2.1
+```
+
+GitHub Actions (`.github/workflows/release.yml`) iki exe'yi derler ve `latest.yml` ile birlikte Releases'e yükler. Kurulu programlar en geç yarım saat içinde (ya da açılışta) yeni sürümü görür.
 
 ## Branch düzeni
 

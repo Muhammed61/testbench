@@ -25,3 +25,9 @@ nsis:
   createDesktopShortcut: always
   shortcutName: TestBench
   artifactName: TestBench-Setup-${version}.${ext}
+# Kurulu programlar güncellemeleri bu reponun Releases bölümünden alır (latest.yml).
+# Yükleme GitHub Actions'ta yapılır: .github/workflows/release.yml
+publish:
+  provider: github
+  owner: Muhammed61
+  repo: testbench

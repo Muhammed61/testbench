@@ -1,7 +1,8 @@
 import clsx from "clsx";
-import { ImageUp, Trash2 } from "lucide-react";
+import { ExternalLink, ImageUp, RefreshCw, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { ACCENTS, DEFAULT_REPORT_NOTE, useStore } from "@/lib/store";
+import { useUpdates } from "@/lib/updates";
 import { Button, Card, PageHeader } from "@/components/ui";
 
 type TextKey = "company" | "phone" | "address" | "technician";
@@ -32,6 +33,10 @@ export function SettingsPage() {
   const { settings, updateSettings, meta } = useStore();
   const fileRef = useRef<HTMLInputElement>(null);
   const [logoError, setLogoError] = useState<string | null>(null);
+  const upd = useUpdates();
+  const [checking, setChecking] = useState(false);
+  const [checkMsg, setCheckMsg] = useState<string | null>(null);
+  const busy = upd.state.status === "downloading" || upd.state.status === "installing";
 
   const inputCls =
     "w-full rounded-lg border border-line bg-panel-2 px-3 text-sm outline-none placeholder:text-subtle focus:border-accent";
@@ -179,13 +184,55 @@ export function SettingsPage() {
           </div>
         </Card>
 
-        <Card title="Program">
+        <Card title="Program ve güncellemeler">
           <p className="text-sm text-muted">
-            Sürüm {meta?.version ?? "—"} ·{" "}
+            Sürüm {meta?.version ?? "—"}
+            {upd.portable ? " (taşınabilir)" : ""} ·{" "}
             {meta?.isAdmin
               ? "Yönetici olarak çalışıyor"
               : "Standart kullanıcı olarak çalışıyor"}
           </p>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <Button
+              disabled={checking || busy}
+              onClick={async () => {
+                setChecking(true);
+                setCheckMsg(null);
+                try {
+                  setCheckMsg(await upd.check());
+                } catch (e) {
+                  setCheckMsg(e instanceof Error ? e.message : String(e));
+                } finally {
+                  setChecking(false);
+                }
+              }}
+            >
+              <RefreshCw className={clsx("size-4", checking && "animate-spin")} />{" "}
+              Güncellemeleri denetle
+            </Button>
+            {upd.state.status === "available" && (
+              <Button
+                variant="primary"
+                onClick={() => upd.download().catch(() => undefined)}
+              >
+                {upd.state.portable
+                  ? `${upd.state.version} sürümünü indir`
+                  : `${upd.state.version} sürümüne güncelle`}
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              onClick={() => upd.openReleases().catch(() => undefined)}
+            >
+              <ExternalLink className="size-4" /> Tüm sürümler (GitHub)
+            </Button>
+          </div>
+          {checkMsg && <p className="mt-2 text-xs text-muted">{checkMsg}</p>}
+          {upd.state.status === "downloading" && (
+            <p className="mt-2 text-xs text-accent">
+              Sürüm {upd.state.version} indiriliyor… %{upd.state.percent}
+            </p>
+          )}
         </Card>
       </div>
     </div>

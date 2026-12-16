@@ -15,5 +15,6 @@ contextBridge.exposeInMainWorld('bridge', {
   onDisplaysChanged: (cb: (kind: string) => void) => on('displays-changed', cb),
   onUsbDevices: (cb: (list: unknown[]) => void) => on('usb-devices', cb),
   onBtDevices: (cb: (list: unknown[]) => void) => on('bt-devices', cb),
-  onSensors: (cb: (sample: unknown) => void) => on('sensors', cb)
+  onSensors: (cb: (sample: unknown) => void) => on('sensors', cb),
+  onUpdateState: (cb: (state: unknown) => void) => on('update-state', cb)
 })

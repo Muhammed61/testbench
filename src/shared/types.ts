@@ -362,3 +362,15 @@ export interface PingStats {
   /** Gecikme dalgalanması (ardışık farkların ortalaması) ms */
   jitter: number | null
 }
+
+// ---------------------------------------------------------------- Güncelleme
+
+/**
+ * portable: USB'den çalışan tek exe kendini güncelleyemez; yeni sürüm tarayıcıdan indirilir.
+ */
+export type UpdateState =
+  | { status: 'idle' | 'checking' | 'none' | 'dev' }
+  | { status: 'available'; version: string; portable: boolean }
+  | { status: 'downloading'; version: string; percent: number }
+  | { status: 'installing'; version: string }
+  | { status: 'error'; message: string }

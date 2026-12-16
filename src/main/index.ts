@@ -17,6 +17,7 @@ import { openReport, printReport, saveReportPdf, showReportInFolder } from './re
 import { stopSensors, unwatchSensors, watchSensors } from './sensors'
 import { detectFaces, getHelloStatus, stopFaceDetector, verifyHello } from './face'
 import { getWifiReport, getWifiSignal, openRouterPage, pingHost } from './wifi'
+import { initUpdater, updates } from './updater'
 
 process.removeAllListeners('warning')
 
@@ -74,6 +75,10 @@ const routes: Record<string, (ctx: Ctx, ...args: never[]) => unknown> = {
   'wifi.signal': plain(getWifiSignal),
   'wifi.ping': plain(pingHost),
   'wifi.openRouter': plain(openRouterPage),
+  'update.info': plain(updates.info),
+  'update.check': plain(updates.check),
+  'update.download': plain(updates.download),
+  'update.openReleases': plain(updates.openReleases),
   'wifi.openSettings': plain((page: string) =>
     shell.openExternal(page === 'location' ? 'ms-settings:privacy-location' : 'ms-settings:network-wifi')
   )
@@ -211,6 +216,7 @@ if (!single) {
     // Menü yok: klavye testinde Alt / F10 / Ctrl+R gibi kısayollar araya girmesin
     Menu.setApplicationMenu(null)
     createWindow()
+    initUpdater()
   })
 
   app.on('window-all-closed', () => app.quit())

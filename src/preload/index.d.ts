@@ -13,6 +13,8 @@ declare global {
       onBtDevices: (cb: (list: import('../shared/types').BtScanDevice[]) => void) => () => void
       /** Sıcaklık sayfası açıkken her saniye sensör ölçümü */
       onSensors: (cb: (sample: import('../shared/types').SensorSample) => void) => () => void
+      /** Güncelleme durumu değişince (yeni sürüm, indirme yüzdesi, kurulum) */
+      onUpdateState: (cb: (state: import('../shared/types').UpdateState) => void) => () => void
     }
   }
 }

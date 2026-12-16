@@ -1,0 +1,66 @@
+name: Sürüm yayınla
+
+# "v1.2.3" biçiminde bir etiket gönderildiğinde Windows exe'lerini (kurulum + taşınabilir)
+# derler ve bu reponun Releases bölümüne yükler. Kurulu programlar yeni sürümü
+# latest.yml dosyasından öğrenir ve üstte güncelleme şeridi gösterir.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Etiket ve package.json sürümü aynı mı?
+        shell: bash
+        run: |
+          v=$(node -p "require('./package.json').version")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "Etiket $GITHUB_REF_NAME ile package.json sürümü $v uyuşmuyor"; exit 1; }
+
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Exe dosyalarını derle
+        run: npm run dist
+
+      # latest.yml eksik kalırsa kurulu programlar yeni sürümü göremez; bu durumda
+      # iş başarısız olur ve sürüm taslak olarak kalır.
+      - name: Releases'e yükle ve yayına al
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          v="${tag#v}"
+          files=("dist/TestBench-Setup-$v.exe" "dist/TestBench-Setup-$v.exe.blockmap" "dist/TestBench-Portable-$v.exe" "dist/latest.yml")
+          for f in "${files[@]}"; do [ -f "$f" ] || { echo "Derlemede eksik dosya: $f"; ls dist; exit 1; }; done
+
+          notes="TestBench $v
+
+          **İndirme:**
+          - **TestBench-Setup-$v.exe** — bilgisayara kurulur, yeni sürümler çıktığında program kendini günceller.
+          - **TestBench-Portable-$v.exe** — kurulum gerektirmez, USB bellekten çalışır. Yeni sürüm çıktığında program haber verir; yeni exe buradan indirilir.
+
+          Windows SmartScreen uyarısı çıkarsa: *Ek bilgi → Yine de çalıştır*."
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "${files[@]}" --clobber
+          else
+            gh release create "$tag" "${files[@]}" --draft --title "TestBench $v" --notes "$notes"
+          fi
+
+          assets=$(gh release view "$tag" --json assets --jq '.assets[].name')
+          echo "Yüklenen dosyalar:"; echo "$assets"
+          for f in "${files[@]}"; do
+            echo "$assets" | grep -qx "$(basename "$f")" || { echo "Sürümde eksik dosya: $(basename "$f")"; exit 1; }
+          done
+          gh release edit "$tag" --draft=false --latest
