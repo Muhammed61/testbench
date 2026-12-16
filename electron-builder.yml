@@ -1,0 +1,27 @@
+appId: com.testbench.desktop
+productName: TestBench
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+win:
+  # Pil, disk SMART, parlaklık gibi bilgiler için yönetici yetkisi
+  requestedExecutionLevel: requireAdministrator
+  target:
+    # USB bellekten kurulumsuz çalışan tek exe
+    - target: portable
+      arch: [x64]
+    # Dükkandaki bilgisayar için kurulum dosyası
+    - target: nsis
+      arch: [x64]
+portable:
+  artifactName: TestBench-Portable-${version}.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  shortcutName: TestBench
+  artifactName: TestBench-Setup-${version}.${ext}

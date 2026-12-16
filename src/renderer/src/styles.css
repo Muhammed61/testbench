@@ -1,0 +1,92 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+:root {
+  --bg: #0b0c10;
+  --panel: #13151b;
+  --panel-2: #191c23;
+  --panel-3: #222630;
+  --line: #252932;
+  --line-strong: #343944;
+  --fg: #eef0f4;
+  --muted: #9aa1ad;
+  --subtle: #646b78;
+  /* Tema rengi Ayarlar'dan değişir */
+  --accent: #e5484d;
+  --ok: #30a46c;
+  --warn: #f5a524;
+  --bad: #ef4444;
+}
+
+@theme {
+  --font-sans: 'Inter Variable', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-panel-3: var(--panel-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+input,
+select,
+textarea {
+  user-select: text;
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* İnce koyu kaydırma çubuğu */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 8px;
+  border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Ekran testi: hareket / gölgelenme deseni */
+@keyframes sweep {
+  from {
+    transform: translateX(-20vw);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+.sweep-bar {
+  animation: sweep 2.4s linear infinite;
+}

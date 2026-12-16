@@ -1,0 +1,250 @@
+// Ana süreç (main) ile arayüz (renderer) arasında paylaşılan veri tipleri
+
+export interface RamModule {
+  capacity: number
+  speed: number | null
+  maker: string | null
+  part: string | null
+  slot: string | null
+}
+
+export interface GpuInfo {
+  name: string | null
+  driver: string | null
+  vram: number | null
+}
+
+export interface SystemInfo {
+  manufacturer: string | null
+  model: string | null
+  /** Lenovo gibi markalarda "ThinkPad T480" gibi okunur ad */
+  modelFriendly: string | null
+  serial: string | null
+  biosVersion: string | null
+  board: string | null
+  cpu: string | null
+  cores: number | null
+  threads: number | null
+  cpuMaxMhz: number | null
+  ramTotal: number | null
+  ramModules: RamModule[]
+  gpus: GpuInfo[]
+  os: string | null
+  osVersion: string | null
+  osBuild: string | null
+  arch: string | null
+}
+
+export interface PowerStatus {
+  /** Cihazda pil var mı */
+  present: boolean
+  percent: number | null
+  /** mWh */
+  remaining: number | null
+  /** mW (şarj olurken) */
+  chargeRate: number | null
+  /** mW (pilden çalışırken) */
+  dischargeRate: number | null
+  /** mV */
+  voltage: number | null
+  powerOnline: boolean | null
+  charging: boolean | null
+  discharging: boolean | null
+  /** Electron powerMonitor: pilden mi çalışıyor */
+  onBattery: boolean
+}
+
+export interface BatteryInfo {
+  present: boolean
+  /** Tasarım kapasitesi, mWh */
+  design: number
+  /** Tam şarj kapasitesi, mWh */
+  full: number
+  cycle: number | null
+  chemistry: string | null
+  maker: string | null
+  name: string | null
+  serial: string | null
+  status: PowerStatus
+}
+
+export interface MonitorId {
+  instance: string | null
+  maker: string | null
+  name: string | null
+  product: string | null
+  serial: string | null
+  year: number | null
+  week: number | null
+  widthCm: number | null
+  heightCm: number | null
+}
+
+export interface DisplayInfo {
+  id: number
+  label: string
+  internal: boolean
+  primary: boolean
+  /** Gerçek (fiziksel) piksel */
+  width: number
+  height: number
+  scaleFactor: number
+  frequency: number
+  colorDepth: number
+  rotation: number
+}
+
+export interface DisplayReport {
+  displays: DisplayInfo[]
+  monitors: MonitorId[]
+  /** 0-100, sadece dahili panelde okunabilir */
+  brightness: number | null
+}
+
+// ---------------------------------------------------------------- Disk
+
+export interface DiskVolume {
+  letter: string
+  label: string | null
+  fs: string | null
+  size: number
+  free: number
+}
+
+export interface DiskInfo {
+  number: number
+  name: string
+  /** SSD / HDD / Unspecified */
+  media: string
+  /** NVMe / SATA / USB ... */
+  bus: string
+  size: number
+  /** Healthy / Warning / Unhealthy */
+  health: string
+  operational: string
+  serial: string | null
+  firmware: string | null
+  temperature: number | null
+  temperatureMax: number | null
+  /** Kullanılan ömür % (SSD) */
+  wear: number | null
+  powerOnHours: number | null
+  readErrors: number | null
+  writeErrors: number | null
+  startStop: number | null
+  volumes: DiskVolume[]
+}
+
+export interface DiskReport {
+  disks: DiskInfo[]
+  /** SMART sayaçları okunabildi mi (yönetici gerekir) */
+  reliabilityAvailable: boolean
+}
+
+export interface DiskBench {
+  letter: string
+  sizeMB: number
+  /** MB/s */
+  seqWrite: number
+  seqRead: number
+  rnd4kRead: number
+  rnd4kIops: number
+}
+
+// ---------------------------------------------------------------- Ağ / Bluetooth
+
+export interface NetAdapter {
+  name: string
+  desc: string
+  status: string
+  media: string
+  speed: string
+  mac: string
+  wifi: boolean
+}
+
+export interface RadioInfo {
+  name: string
+  /** WiFi / Bluetooth / MobileBroadband */
+  kind: string
+  /** On / Off / Disabled */
+  state: string
+}
+
+export interface WlanInterface {
+  name: string | null
+  desc: string | null
+  state: string | null
+  ssid: string | null
+  radio: string | null
+  band: string | null
+  channel: string | null
+  rx: string | null
+  tx: string | null
+  signal: number | null
+}
+
+export interface WlanNetwork {
+  ssid: string
+  signal: number
+  channel: string | null
+  band: string | null
+}
+
+export interface BtDevice {
+  name: string
+  status: string
+  id: string
+}
+
+export interface NetworkReport {
+  adapters: NetAdapter[]
+  radios: RadioInfo[]
+  wlan: WlanInterface[]
+  networks: WlanNetwork[]
+  /** Ağ taraması yapılamadıysa Windows'un verdiği mesaj */
+  scanMessage: string | null
+  btAdapters: BtDevice[]
+  btPaired: BtDevice[]
+}
+
+export interface InternetCheck {
+  ok: boolean
+  ms: number | null
+  error: string | null
+}
+
+export interface SpeedResult {
+  mbps: number
+  bytes: number
+  seconds: number
+}
+
+/** Web Bluetooth taramasında bulunan cihaz */
+export interface BtScanDevice {
+  deviceId: string
+  deviceName: string
+}
+
+// ---------------------------------------------------------------- USB
+
+export interface UsbDevice {
+  id: string
+  name: string | null
+  cls: string | null
+  /** PCIROOT(0)#PCI(0801)#PCI(0003)#USBROOT(0)#USB(1)#USB(2) gibi fiziksel yol */
+  path: string | null
+}
+
+export interface UsbController {
+  name: string
+  status: string
+}
+
+export interface AppMeta {
+  isAdmin: boolean
+  version: string
+  isDev: boolean
+}
+
+export type ApiResult<T = unknown> = { ok: true; data: T } | { ok: false; error: string }
