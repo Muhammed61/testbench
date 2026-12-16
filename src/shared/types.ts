@@ -292,3 +292,73 @@ export interface HelloStatus {
   irCameras: { name: string; status: string }[]
   faceDetectorSupported: boolean
 }
+
+// ---------------------------------------------------------------- Wi-Fi analizi
+
+export type WifiBand = '2.4' | '5' | '6'
+
+/** Taramada görülen tek bir yayın noktası (modem / erişim noktası) */
+export interface WifiBss {
+  ssid: string
+  bssid: string
+  /** Windows sinyal kalitesi % */
+  signal: number
+  /** Yaklaşık dBm */
+  dbm: number
+  channel: number | null
+  band: WifiBand | null
+  radio: string | null
+  auth: string | null
+  /** Kanal doluluğu % (modem bildiriyorsa) */
+  utilization: number | null
+  /** Bağlı cihaz sayısı (modem bildiriyorsa) */
+  stations: number | null
+}
+
+export interface WifiConnection {
+  ssid: string
+  bssid: string | null
+  signal: number
+  dbm: number
+  channel: number | null
+  band: WifiBand | null
+  radio: string | null
+  auth: string | null
+  /** Mbps */
+  rx: number | null
+  tx: number | null
+}
+
+export interface WifiDriver {
+  name: string | null
+  vendor: string | null
+  /** Sürücü tarihi (netsh'in yazdığı gibi) */
+  date: string | null
+  year: number | null
+  version: string | null
+  radios: string[]
+}
+
+export interface WifiReport {
+  adapter: string | null
+  /** Wi-Fi Windows'tan kapalı mı */
+  radioOff: boolean
+  connection: WifiConnection | null
+  bss: WifiBss[]
+  /** Ağ listesi alınamadıysa Windows'un mesajı */
+  scanMessage: string | null
+  driver: WifiDriver | null
+  /** Modem (varsayılan ağ geçidi) adresi */
+  gateway: string | null
+}
+
+export interface PingStats {
+  host: string
+  sent: number
+  lost: number
+  avg: number | null
+  min: number | null
+  max: number | null
+  /** Gecikme dalgalanması (ardışık farkların ortalaması) ms */
+  jitter: number | null
+}

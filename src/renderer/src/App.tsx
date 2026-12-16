@@ -111,7 +111,7 @@ function Sidebar({ page, go }: { page: PageId; go: (id: PageId) => void }) {
   return (
     <aside className="flex w-[236px] shrink-0 flex-col overflow-y-auto border-r border-line bg-panel py-3">
       {groups.map((g) => (
-        <div key={g} className="mb-2">
+        <div key={g} className="mb-1">
           <div className="flex items-center gap-1.5 px-4 pt-2 pb-1.5 text-[10px] font-bold tracking-[0.14em] text-subtle uppercase">
             <span className="h-2.5 w-0.5 rounded-full bg-accent" />
             {g}
@@ -125,7 +125,7 @@ function Sidebar({ page, go }: { page: PageId; go: (id: PageId) => void }) {
                 key={m.id}
                 onClick={() => go(m.id)}
                 className={clsx(
-                  'relative flex w-full items-center gap-3 px-4 py-2 text-left text-[13.5px] font-medium transition-colors',
+                  'relative flex w-full items-center gap-3 px-4 py-[7px] text-left text-[13.5px] font-medium transition-colors',
                   active ? 'bg-accent/12 text-fg' : m.page ? 'text-muted hover:bg-panel-2 hover:text-fg' : 'text-subtle hover:bg-panel-2'
                 )}
               >

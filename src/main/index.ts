@@ -16,6 +16,7 @@ import { getUsbControllers, stopUsbWatch, unwatchUsb, watchUsb } from './usb'
 import { openReport, printReport, saveReportPdf, showReportInFolder } from './report'
 import { stopSensors, unwatchSensors, watchSensors } from './sensors'
 import { detectFaces, getHelloStatus, stopFaceDetector, verifyHello } from './face'
+import { getWifiReport, getWifiSignal, openRouterPage, pingHost } from './wifi'
 
 process.removeAllListeners('warning')
 
@@ -68,7 +69,14 @@ const routes: Record<string, (ctx: Ctx, ...args: never[]) => unknown> = {
   'face.stop': plain(stopFaceDetector),
   'hello.status': plain(getHelloStatus),
   'hello.verify': plain(verifyHello),
-  'hello.openSettings': plain(() => shell.openExternal('ms-settings:signinoptions'))
+  'hello.openSettings': plain(() => shell.openExternal('ms-settings:signinoptions')),
+  'wifi.report': plain(getWifiReport),
+  'wifi.signal': plain(getWifiSignal),
+  'wifi.ping': plain(pingHost),
+  'wifi.openRouter': plain(openRouterPage),
+  'wifi.openSettings': plain((page: string) =>
+    shell.openExternal(page === 'location' ? 'ms-settings:privacy-location' : 'ms-settings:network-wifi')
+  )
 }
 
 ipcMain.handle('api', async (event, path: string, args: unknown[]): Promise<ApiResult> => {

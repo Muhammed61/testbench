@@ -35,7 +35,8 @@ const KEYS: Record<keyof WlanInterface, string[]> = {
 }
 
 function keyOf(label: string): keyof WlanInterface | null {
-  const l = label.trim().toLocaleLowerCase('tr')
+  // Türkçe kurala göre küçültmek "SSID"yi "ssıd", "Signal"i "sıgnal" yapar; İ'yi elle çevirip normal küçült
+  const l = label.trim().replace(/İ/g, 'i').toLowerCase()
   for (const [k, names] of Object.entries(KEYS)) {
     if (names.some((n) => l === n || l.startsWith(n + ' ('))) return k as keyof WlanInterface
   }

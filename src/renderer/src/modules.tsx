@@ -8,6 +8,7 @@ import {
   Monitor,
   MousePointer2,
   Plug,
+  Router,
   ScanFace,
   Settings,
   Thermometer,
@@ -33,6 +34,7 @@ import { HdmiPage } from './pages/Hdmi'
 import { ReportPage } from './pages/Report'
 import { ThermalPage } from './pages/Thermal'
 import { FacePage } from './pages/Face'
+import { WifiDoctorPage } from './pages/WifiDoctor'
 
 export type PageId =
   | 'overview'
@@ -48,6 +50,7 @@ export type PageId =
   | 'wifi'
   | 'usb'
   | 'face'
+  | 'wifiDoctor'
   | 'report'
   | 'settings'
 
@@ -77,6 +80,7 @@ export const MODULES: ModuleDef[] = [
   { id: 'wifi', label: 'Wi-Fi ve Bluetooth', icon: Wifi, group: 'Donanım Testleri', results: ['wifi', 'bluetooth', 'ethernet'], page: NetworkPage },
   { id: 'usb', label: 'USB ve Type-C', icon: Usb, group: 'Donanım Testleri', results: ['usb', 'typec'], page: UsbPage },
   { id: 'face', label: 'Yüz Tanıma', icon: ScanFace, group: 'Donanım Testleri', results: ['face'], page: FacePage },
+  { id: 'wifiDoctor', label: 'Wi-Fi Analizi', icon: Router, group: 'Araçlar', page: WifiDoctorPage },
   { id: 'report', label: 'Test Raporu', icon: FileText, group: 'Sonuç', page: ReportPage },
   { id: 'settings', label: 'Ayarlar', icon: Settings, group: 'Sonuç', page: SettingsPage }
 ]

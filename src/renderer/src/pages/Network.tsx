@@ -1,9 +1,10 @@
 import clsx from 'clsx'
-import { Bluetooth, Cable, Globe, RefreshCw, Search, Settings2, Wifi } from 'lucide-react'
+import { Bluetooth, Cable, Globe, RefreshCw, Router, Search, Settings2, Wifi } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import type { BtScanDevice, InternetCheck, NetworkReport, SpeedResult } from '@shared/types'
 import { api, useApi } from '@/lib/api'
 import { useStore } from '@/lib/store'
+import type { PageId } from '@/modules'
 import { Button, Card, ErrorBox, Loading, PageHeader, ResultBar, Row, Stat } from '@/components/ui'
 
 const RADIO_TR: Record<string, string> = { On: 'Açık', Off: 'Kapalı', Disabled: 'Devre dışı', Unknown: 'Bilinmiyor' }
@@ -24,7 +25,7 @@ function SignalBar({ value }: { value: number }) {
 
 const openSettings = (uri: string) => window.open(uri)
 
-export function NetworkPage() {
+export function NetworkPage({ go }: { go: (id: PageId) => void }) {
   const { data, error, loading, reload } = useApi<NetworkReport>('network.info')
   const { autoResult } = useStore()
 
@@ -55,9 +56,14 @@ export function NetworkPage() {
         title="Wi-Fi ve Bluetooth"
         subtitle="Kablosuz kart, Bluetooth, Ethernet portu ve internet bağlantısı"
         right={
-          <Button onClick={reload} disabled={loading}>
-            <RefreshCw className={clsx('size-4', loading && 'animate-spin')} /> Yenile
-          </Button>
+          <>
+            <Button onClick={() => go('wifiDoctor')}>
+              <Router className="size-4" /> Wi-Fi Analizi
+            </Button>
+            <Button onClick={reload} disabled={loading}>
+              <RefreshCw className={clsx('size-4', loading && 'animate-spin')} /> Yenile
+            </Button>
+          </>
         }
       />
       {loading && !data && <Loading text="Ağ kartları okunuyor…" />}
